@@ -66,7 +66,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import ProductCard from "@/components/product/ProductCard.vue";
-import products from "@/data/products";
+import products from "@/data/mock/products";
 
 const brands = [
     "Tất cả",

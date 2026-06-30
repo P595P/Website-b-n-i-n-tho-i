@@ -12,14 +12,23 @@
         </div>
 
         <!-- Danh mục -->
-        <div class="category">
+        <div
+            class="category"
+            @mouseenter="showCategoryMenu"
+            @mouseleave="startHideCategoryMenu"
+        >
 
             <button class="category-btn">
                 <i class="fa-solid fa-bars"></i>
                 Danh mục
             </button>
 
-           <div class="mega-menu">
+           <div
+                class="mega-menu"
+                :class="{ active: isCategoryMenuOpen }"
+                @mouseenter="clearHideCategoryMenu"
+                @mouseleave="startHideCategoryMenu"
+            >
 
     <div class="mega-column">
 
@@ -101,9 +110,30 @@ import { ref, onMounted, onUnmounted } from "vue";
 defineOptions({ name: "AppHeader" });
 
 const isSticky = ref(false);
+const isCategoryMenuOpen = ref(false);
+let menuHideTimer = null;
 
 const handleScroll = () => {
     isSticky.value = window.scrollY > 60;
+};
+
+const clearHideCategoryMenu = () => {
+    if (menuHideTimer) {
+        clearTimeout(menuHideTimer);
+        menuHideTimer = null;
+    }
+};
+
+const showCategoryMenu = () => {
+    clearHideCategoryMenu();
+    isCategoryMenuOpen.value = true;
+};
+
+const startHideCategoryMenu = () => {
+    clearHideCategoryMenu();
+    menuHideTimer = setTimeout(() => {
+        isCategoryMenuOpen.value = false;
+    }, 180);
 };
 
 onMounted(() => {
@@ -113,6 +143,7 @@ onMounted(() => {
 
 onUnmounted(() => {
     window.removeEventListener("scroll", handleScroll);
+    clearHideCategoryMenu();
 });
 </script>
 
@@ -186,11 +217,10 @@ onUnmounted(() => {
     z-index: 20;
     padding: 24px 20px;
     gap: 24px;
-    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.category:hover .mega-menu {
+.mega-menu.active {
     display: grid;
 }
 

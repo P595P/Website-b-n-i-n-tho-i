@@ -1,101 +1,117 @@
 <template>
 
-<div class="product-card">
+    <div class="product-card">
 
-    <!-- Badge -->
+        <!-- Discount -->
 
-    <div class="discount">
-        -{{ product.discount }}%
-    </div>
-
-    <button class="favorite">
-        <i class="fa-regular fa-heart"></i>
-    </button>
-
-    <!-- Image -->
-
-    <div class="image">
-
-        <img
-            :src="product.image"
-            :alt="product.name"
+        <div
+            class="discount"
+            v-if="product.discount"
         >
+            -{{ product.discount }}%
+        </div>
 
-    </div>
+        <!-- Favorite -->
 
-    <!-- Tag -->
+        <button class="favorite">
 
-    <div class="tags">
-
-        <span
-            v-if="product.installment"
-        >
-            Trả góp 0%
-        </span>
-
-        <span
-            v-if="product.genuine"
-        >
-            Chính hãng
-        </span>
-
-    </div>
-
-    <!-- Name -->
-
-    <h3>
-        {{ product.name }}
-    </h3>
-
-    <!-- Rating -->
-
-    <div class="rating">
-
-        <i class="fa-solid fa-star"></i>
-
-        {{ product.rating }}
-
-        <span>
-
-            ({{ product.sold }})
-
-        </span>
-
-    </div>
-
-    <!-- Price -->
-
-    <div class="price">
-
-        {{ product.price }}
-
-    </div>
-
-    <div class="old-price">
-
-        {{ product.oldPrice }}
-
-    </div>
-
-    <!-- Action -->
-
-    <div class="action">
-
-        <button class="buy">
-
-            Mua ngay
+            <i class="fa-regular fa-heart"></i>
 
         </button>
 
-        <button class="cart">
+        <!-- Image -->
 
-            <i class="fa-solid fa-cart-shopping"></i>
+        <RouterLink
+            :to="`/product/${product.id}`"
+            class="image"
+        >
 
-        </button>
+            <img
+                :src="product.image"
+                :alt="product.name"
+            >
+
+        </RouterLink>
+
+        <!-- Name -->
+
+        <RouterLink
+            :to="`/product/${product.id}`"
+            class="name"
+        >
+
+            {{ product.name }}
+
+        </RouterLink>
+
+        <!-- Rating -->
+
+        <div class="rating">
+
+            ⭐ {{ product.rating || 4.9 }}
+
+            <span>
+
+                ({{ product.sold || 0 }})
+
+            </span>
+
+        </div>
+
+        <!-- Price -->
+
+        <div class="price">
+
+            {{ product.price }}
+
+        </div>
+
+        <div
+            class="old-price"
+            v-if="product.oldPrice"
+        >
+
+            {{ product.oldPrice }}
+
+        </div>
+
+        <!-- Tags -->
+
+        <div class="tags">
+
+            <span v-if="product.installment">
+
+                Trả góp 0%
+
+            </span>
+
+            <span v-if="product.genuine">
+
+                Chính hãng
+
+            </span>
+
+        </div>
+
+        <!-- Actions -->
+
+        <div class="actions">
+
+            <button class="buy">
+
+                Mua ngay
+
+            </button>
+
+            <button class="detail">
+
+                Chi tiết
+
+            </button>
+
+        </div>
 
     </div>
-
-</div>
 
 </template>
 
@@ -103,7 +119,7 @@
 
 defineProps({
 
-product:Object
+    product:Object
 
 })
 
@@ -113,19 +129,23 @@ product:Object
 
 .product-card{
 
-background:#fff;
+position:relative;
 
-border-radius:22px;
+background:white;
+
+border-radius:20px;
 
 padding:20px;
 
-position:relative;
-
-box-shadow:0 8px 20px rgba(0,0,0,.06);
-
 transition:.35s;
 
-overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.06);
+
+display:flex;
+
+flex-direction:column;
+
+height:100%;
 
 }
 
@@ -151,11 +171,11 @@ color:white;
 
 padding:6px 12px;
 
-border-radius:30px;
+border-radius:999px;
 
 font-size:13px;
 
-font-weight:700;
+font-weight:600;
 
 }
 
@@ -167,15 +187,15 @@ right:18px;
 
 top:18px;
 
-width:42px;
+width:38px;
 
-height:42px;
-
-border-radius:50%;
+height:38px;
 
 border:none;
 
 background:#f5f5f7;
+
+border-radius:50%;
 
 cursor:pointer;
 
@@ -193,23 +213,23 @@ color:white;
 
 .image{
 
-height:220px;
-
 display:flex;
 
 justify-content:center;
 
 align-items:center;
 
-margin-top:25px;
+margin-top:35px;
+
+margin-bottom:25px;
 
 }
 
 .image img{
 
-max-width:90%;
+width:180px;
 
-max-height:200px;
+height:180px;
 
 object-fit:contain;
 
@@ -223,59 +243,29 @@ transform:scale(1.08);
 
 }
 
-.tags{
-
-display:flex;
-
-gap:10px;
-
-margin:15px 0;
-
-flex-wrap:wrap;
-
-}
-
-.tags span{
-
-padding:6px 12px;
-
-background:#f5f5f7;
-
-border-radius:30px;
-
-font-size:12px;
-
-font-weight:600;
-
-}
-
-h3{
+.name{
 
 font-size:18px;
 
+font-weight:600;
+
 line-height:1.5;
 
-height:55px;
+text-decoration:none;
 
-overflow:hidden;
+color:#111;
 
-margin-bottom:15px;
+min-height:54px;
 
 }
 
 .rating{
 
-display:flex;
+margin:14px 0;
 
-align-items:center;
+color:#ff9800;
 
-gap:6px;
-
-color:#f5a623;
-
-margin-bottom:15px;
-
-font-size:14px;
+font-size:15px;
 
 }
 
@@ -287,33 +277,57 @@ color:#777;
 
 .price{
 
-font-size:26px;
+font-size:25px;
 
 font-weight:700;
 
 color:#ff3b30;
 
+margin-bottom:6px;
+
 }
 
 .old-price{
 
-margin-top:6px;
+color:#999;
 
 text-decoration:line-through;
 
-color:#999;
-
-font-size:15px;
-
-margin-bottom:22px;
+margin-bottom:18px;
 
 }
 
-.action{
+.tags{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:10px;
+
+margin-bottom:20px;
+
+}
+
+.tags span{
+
+background:#f5f5f7;
+
+padding:7px 14px;
+
+border-radius:999px;
+
+font-size:13px;
+
+}
+
+.actions{
 
 display:flex;
 
 gap:12px;
+
+margin-top:auto;
 
 }
 
@@ -321,19 +335,19 @@ gap:12px;
 
 flex:1;
 
-height:48px;
+height:46px;
 
 border:none;
-
-border-radius:12px;
 
 background:#111;
 
 color:white;
 
-font-weight:700;
+border-radius:12px;
 
 cursor:pointer;
+
+font-weight:600;
 
 transition:.3s;
 
@@ -345,15 +359,15 @@ background:#ff3b30;
 
 }
 
-.cart{
+.detail{
 
-width:48px;
+width:110px;
 
-border:none;
+border:1px solid #ddd;
+
+background:white;
 
 border-radius:12px;
-
-background:#f5f5f7;
 
 cursor:pointer;
 
@@ -361,11 +375,9 @@ transition:.3s;
 
 }
 
-.cart:hover{
+.detail:hover{
 
-background:#111;
-
-color:white;
+border-color:#111;
 
 }
 

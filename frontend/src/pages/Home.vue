@@ -11,8 +11,8 @@ import PromotionBanner from "@/components/home/PromotionBanner.vue";
 
 import BrandSection from "@/components/brand/BrandSection.vue";
 import HomeProductList from "@/components/home/HomeProductList.vue";
-import brands from "@/data/brands";
-import promotionBanners from "@/data/promotionBanners";
+import brands from "@/data/mock/brands";
+import promotionBanners from "@/data/mock/promotionBanners";
 
 /*
 |--------------------------------------------------------------------------
